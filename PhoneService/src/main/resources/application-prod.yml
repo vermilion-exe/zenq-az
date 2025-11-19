@@ -1,0 +1,97 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://109.127.8.241:5432/phonedb?currentSchema=phonedb_data
+    username: postgres
+    password: ReDaRIcunICK
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 120000
+  jpa:
+    database: POSTGRESQL
+    show-sql: false
+    hibernate:
+      ddl-auto: none
+  data:
+    redis:
+      password: Qpwoeiruty1596!
+      port: 6379
+      host: localhost
+
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: prometheus
+#  prometheus:
+#    metrics:
+#      export:
+#        enabled: true
+
+#otel:
+#  traces:
+#    exporter: otlp
+#  logs:
+#    exporter: none
+#  metrics:
+#    exporter: none
+#  resource:
+#    attributes:
+#      service.name: zenq-backend
+#  exporter:
+#    otlp:
+#      endpoint: http://localhost:4318
+
+
+application:
+  security:
+    jwt:
+      secret-key: x3xi/tprS7qGNi38On8yzF0fMuhHr7v82QFxhs4cJpA=
+      jwt-expiration: 86400000 # 24 hours
+      refresh-token-expiration: 2419200000 # 7 days
+
+smsplus:
+  sender-info:
+    sender-name: SMS Plus
+    token: d8aBOzwa0Org1qTBlqzIA6xV6xl4NW0fPjR3yoGv
+    otp-template: 162
+    post-success-template: 163
+    post-fail-template: 164
+  client:
+    base-url: https://smsplus.az
+  api:
+    send-message: /api/sms/send
+
+azericard:
+  client:
+    base-url: https://testmpi.3dsecure.az
+  api:
+    make-payment: /cgi-bin/cgi_link
+
+minio:
+  endpoint: http://localhost:9000
+  downloadPath: https://zenq.az:8081/api/v1/zeng/storage/download/
+  bucketName: images
+  accessKey: rn6Z7uPI6shCOj2jgXmz
+  secretKey: HroDMQpyNX174X6WdIOTNLZ2M4C3PR958VSomwPW
+
+server:
+  ssl:
+    key-store-type: PKCS12
+    key-store: /etc/letsencrypt/live/zenq.az/keystore.p12
+    key-store-password: Alskdjfhg
+    key-alias: zenq.az
+  port:
+    8081
+
+#grafana: hE86D4BP9kjj
+
+logging:
+  level:
+    com:
+      zenq: DEBUG
+    org:
+      springframework:
+        security: DEBUG
+#logging:
+#  config: classpath:logback-spring.xml
+#        security: DEBUG
